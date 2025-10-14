@@ -23,7 +23,9 @@ from rest_framework_simplejwt.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('room/', include('apps.rooms.urls', namespace='rooms')),
+    path('rooms/', include('apps.rooms.urls', namespace='rooms')),
+    path('accounts/', include('apps.accounts.urls', namespace='accounts')),
+    path('bookings/', include('apps.booking.urls', namespace='bookings')),
 ]
 
 urlpatterns += [

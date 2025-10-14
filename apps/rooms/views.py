@@ -1,7 +1,4 @@
-from django.shortcuts import render
-from rest_framework import generics
-from rest_framework.generics import ListAPIView, RetrieveUpdateDestroyAPIView, ListCreateAPIView
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.generics import RetrieveUpdateDestroyAPIView, ListCreateAPIView
 
 from apps.rooms.models import Room
 from apps.rooms.permissions import IsAdmin, CreateRoomPermission
@@ -13,11 +10,21 @@ class RoomListCreateAPIView(ListCreateAPIView):
     serializer_class = RoomSerializer
 
     def get_queryset(self):
-        return Room.objects.filter(is_available=True)
+        queryset = Room.objects.filter(is_available=True)
+        params = self.request.query_params
+
+        floor = params.get('floor')
+        capacity = params.get('capacity')
+
+        if floor:
+            queryset = queryset.filter(floor=int(floor))
+        if capacity:
+            queryset = queryset.filter(capacity=int(capacity))
+
+        return queryset
+
 
 class RoomRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     permission_classes = [IsAdmin]
     serializer_class = RoomSerializer
     queryset = Room.objects.all()
-
-
