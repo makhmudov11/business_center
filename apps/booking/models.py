@@ -22,7 +22,6 @@ class Booking(BaseCreateUpdateModel):
     status = models.CharField(max_length=30, choices=STATUS_CHOICES, default='pending')
 
     def clean(self):
-        """Har doim validatsiya uchun chaqiriladi (admin va API uchun)."""
         if self.start_date >= self.end_date:
             raise ValidationError("Bunday muddatda bron qilish mumkin emas — boshlanish va tugash sanalari noto‘g‘ri.")
         if self.start_date < timezone.now():
